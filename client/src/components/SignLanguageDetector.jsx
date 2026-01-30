@@ -456,232 +456,211 @@ const SignLanguageDetector = ({ isHighPerformance, isDarkMode, lang }) => {
 
                         <div className="bg-black/80 text-white/50 text-[10px] px-3 py-1 rounded-full backdrop-blur-md border border-white/5 font-mono">
                             v1.0 • Final Year Project • 2026
-                        </div>        </div>
-                </div>
-                </div>
-    )
-}
 
-{/* Mode Toggle Switch (Top Center) */ }
-<div className="absolute top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 p-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10">
-    <button
-        onClick={() => { setMode('communicate'); speak("Communication Mode"); }}
-        className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all ${mode === 'communicate' ? 'bg-emerald-500 text-white shadow-lg' : 'text-slate-300 hover:bg-white/10'}`}
-    >
-        <Volume2 className="w-3 h-3" /> SPEAK
-    </button>
-    <button
-        onClick={() => { setMode('learning'); speak("Learning Mode"); }}
-        className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all ${mode === 'learning' ? 'bg-indigo-500 text-white shadow-lg' : 'text-slate-300 hover:bg-white/10'}`}
-    >
-        <GraduationCap className="w-3 h-3" /> LEARN
-    </button>
-</div>
+                            {/* Settings Overlay */}
+                            {
+                                showSettings && (
+                                    <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in">
+                                        <div className={`w-full max-w-sm rounded-2xl p-6 shadow-2xl ${isDarkMode ? 'bg-slate-900 border border-slate-700' : 'bg-white'}`}>
+                                            <div className="flex items-center justify-between mb-6">
+                                                <h3 className={`text-lg font-bold ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>Voice Settings</h3>
+                                                <button onClick={() => setShowSettings(false)} className="p-2 rounded-full hover:bg-slate-700/20 transition-colors">
+                                                    <X className="w-5 h-5" />
+                                                </button>
+                                            </div>
 
-{/* Settings Overlay */ }
-{
-    showSettings && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in">
-            <div className={`w-full max-w-sm rounded-2xl p-6 shadow-2xl ${isDarkMode ? 'bg-slate-900 border border-slate-700' : 'bg-white'}`}>
-                <div className="flex items-center justify-between mb-6">
-                    <h3 className={`text-lg font-bold ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>Voice Settings</h3>
-                    <button onClick={() => setShowSettings(false)} className="p-2 rounded-full hover:bg-slate-700/20 transition-colors">
-                        <X className="w-5 h-5" />
-                    </button>
-                </div>
+                                            <div className="space-y-4">
+                                                <div>
+                                                    <label className="text-xs font-mono uppercase tracking-widest text-slate-500 mb-2 block">System Voices ({lang === 'EN' ? 'English' : 'Kinyarwanda'})</label>
+                                                    <div className="space-y-2 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
+                                                        {voices.filter(v => (lang === 'EN' ? v.lang.startsWith('en') : v.lang.includes('rw'))).map((v) => (
+                                                            <button
+                                                                key={v.voiceURI}
+                                                                onClick={() => { setSelectedVoiceURI(v.voiceURI); speak("Testing voice."); }}
+                                                                className={`w-full flex items-center justify-between p-3 rounded-xl text-left text-sm transition-all ${selectedVoiceURI === v.voiceURI || (!selectedVoiceURI && (v.name.includes('Zira') || v.name.includes('Google US'))) ? 'bg-emerald-500 text-white shadow-lg' : isDarkMode ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                                                            >
+                                                                <span className="truncate pr-4">{v.name}</span>
+                                                                {(selectedVoiceURI === v.voiceURI) && <Check className="w-4 h-4 shrink-0" />}
+                                                            </button>
+                                                        ))}
+                                                        {voices.filter(v => (lang === 'EN' ? v.lang.startsWith('en') : v.lang.includes('rw'))).length === 0 && (
+                                                            <div className="text-center py-4 text-slate-500 italic text-sm">No voices found for this language.</div>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )
+                            }
 
-                <div className="space-y-4">
-                    <div>
-                        <label className="text-xs font-mono uppercase tracking-widest text-slate-500 mb-2 block">System Voices ({lang === 'EN' ? 'English' : 'Kinyarwanda'})</label>
-                        <div className="space-y-2 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
-                            {voices.filter(v => (lang === 'EN' ? v.lang.startsWith('en') : v.lang.includes('rw'))).map((v) => (
-                                <button
-                                    key={v.voiceURI}
-                                    onClick={() => { setSelectedVoiceURI(v.voiceURI); speak("Testing voice."); }}
-                                    className={`w-full flex items-center justify-between p-3 rounded-xl text-left text-sm transition-all ${selectedVoiceURI === v.voiceURI || (!selectedVoiceURI && (v.name.includes('Zira') || v.name.includes('Google US'))) ? 'bg-emerald-500 text-white shadow-lg' : isDarkMode ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-                                >
-                                    <span className="truncate pr-4">{v.name}</span>
-                                    {(selectedVoiceURI === v.voiceURI) && <Check className="w-4 h-4 shrink-0" />}
-                                </button>
-                            ))}
-                            {voices.filter(v => (lang === 'EN' ? v.lang.startsWith('en') : v.lang.includes('rw'))).length === 0 && (
-                                <div className="text-center py-4 text-slate-500 italic text-sm">No voices found for this language.</div>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    )
-}
-
-{/* Debug Console */ }
-<div className="absolute top-20 left-4 z-50 pointer-events-none opacity-70">
-    <div className="bg-black/80 text-green-400 font-mono text-[10px] p-2 rounded max-w-[200px]">
-        {debugLog.map((log, i) => (
-            <div key={i}>{log}</div>
-        ))}
-    </div>
-</div>
-
-{/* Loading Overlay */ }
-{
-    loading && (
-        <div className={`absolute z-50 flex flex-col items-center gap-4 ${isDarkMode ? 'text-emerald-400' : 'text-emerald-600'}`}>
-            <RefreshCw className="w-10 h-10 animate-spin" />
-            <span className="font-mono text-sm tracking-widest uppercase animate-pulse">Initializing System...</span>
-        </div>
-    )
-}
-
-{/* Main Camera Layer */ }
-<div className={`relative w-full h-full max-w-4xl aspect-video md:rounded-3xl overflow-hidden shadow-2xl border flex items-center justify-center ${isDarkMode ? 'border-white/5 bg-slate-900' : 'border-gray-200 bg-white'}`}>
-    {!isCameraActive && (
-        <div className="flex flex-col items-center gap-4 text-slate-500">
-            <CameraOff className="w-16 h-16 opacity-50" />
-            <p className="tracking-widest uppercase text-sm">Camera Offline</p>
-        </div>
-    )}
-
-    {isCameraActive && (
-        <>
-            <Webcam
-                ref={webcamRef}
-                className="absolute w-full h-full object-cover"
-                mirrored={true}
-            />
-            <canvas
-                ref={canvasRef}
-                className="absolute w-full h-full object-cover"
-            />
-
-            {/* Scanner Animation Overlay (Only in Dark Mode) */}
-            {isDarkMode && (
-                <div className="absolute inset-0 pointer-events-none opacity-20">
-                    <div className="w-full h-full bg-[linear-gradient(rgba(16,185,129,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.1)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
-                    <div className="absolute inset-0 animate-scan"></div>
-                </div>
-            )}
-        </>
-    )}
-
-    {/* Corner Brackets UI */}
-    {isDarkMode && (
-        <>
-            <div className="absolute top-4 left-4 w-12 h-12 border-l-4 border-t-4 border-emerald-500/50 rounded-tl-xl"></div>
-            <div className="absolute top-4 right-4 w-12 h-12 border-r-4 border-t-4 border-emerald-500/50 rounded-tr-xl"></div>
-            <div className="absolute bottom-4 left-4 w-12 h-12 border-l-4 border-b-4 border-emerald-500/50 rounded-bl-xl"></div>
-            <div className="absolute bottom-4 right-4 w-12 h-12 border-r-4 border-b-4 border-emerald-500/50 rounded-br-xl"></div>
-        </>
-    )}
-</div>
-
-{/* Result Card & History */ }
-{
-    isCameraActive && (
-        <div className="absolute bottom-8 z-40 w-full max-w-md px-4 flex flex-col gap-3">
-
-            {/* History Log (Chat Style) */}
-            <div className="flex flex-col items-center gap-2 mb-2 w-full">
-                {history.slice(-3).map((item, i) => ( // Show last 3
-                    <div key={i} className={`text-sm font-medium py-1 px-3 rounded-full backdrop-blur-md transition-all animate-in slide-in-from-bottom ${isDarkMode ? 'bg-slate-800/60 text-slate-300 border border-slate-700/50' : 'bg-white/80 text-slate-600 shadow-sm'}`} style={{ opacity: (i + 1) * 0.3 + 0.1 }}>
-                        {item}
-                    </div>
-                ))}
-            </div>
-
-            {/* Main Prediction Card (Communication Mode) */}
-            {mode === 'communicate' && (
-                <div className={`rounded-2xl p-6 transition-all duration-300 transform ${prediction ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-50'} ${isDarkMode ? 'bg-slate-900/80 backdrop-blur-xl border border-slate-700/50 shadow-2xl' : 'bg-white shadow-xl border border-gray-100'}`}>
-                    <div className="flex items-center justify-between mb-2">
-                        <span className={`text-xs font-mono uppercase tracking-widest ${isDarkMode ? 'text-emerald-400' : 'text-emerald-600'}`}>Detected Sign</span>
-                        <div className="flex items-center gap-2">
-                            {/* Visualizer */}
-                            {isSpeaking && (
-                                <div className="flex items-end gap-1 h-5 mx-2">
-                                    {[0, 1, 2, 1].map((d, i) => (
-                                        <div key={i} className="visualizer-bar" style={{ animationDelay: d * 0.1 + 's' }} />
+                            {/* Debug Console */}
+                            <div className="absolute top-20 left-4 z-50 pointer-events-none opacity-70">
+                                <div className="bg-black/80 text-green-400 font-mono text-[10px] p-2 rounded max-w-[200px]">
+                                    {debugLog.map((log, i) => (
+                                        <div key={i}>{log}</div>
                                     ))}
                                 </div>
-                            )}
-                            {confidence > 0.9 && <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>}
-                            <span className={`text-xs ${isDarkMode ? 'text-slate-400' : 'text-slate-500'}`}>{(confidence * 100).toFixed(0)}% Confidence</span>
-                        </div>
-                    </div>
+                            </div>
 
-                    <h2 className={`text-4xl font-bold tracking-tight text-center ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-                        {prediction || "Scanning..."}
-                    </h2>
-                </div>
-            )}
+                            {/* Loading Overlay */}
+                            {
+                                loading && (
+                                    <div className={`absolute z-50 flex flex-col items-center gap-4 ${isDarkMode ? 'text-emerald-400' : 'text-emerald-600'}`}>
+                                        <RefreshCw className="w-10 h-10 animate-spin" />
+                                        <span className="font-mono text-sm tracking-widest uppercase animate-pulse">Initializing System...</span>
+                                    </div>
+                                )
+                            }
 
-            {/* Learning Mode Interface */}
-            {mode === 'learning' && (
-                <div className={`rounded-2xl p-6 w-full max-w-md mx-auto text-center transition-all duration-300 ${isDarkMode ? 'bg-indigo-900/80 backdrop-blur-xl border border-indigo-500/50 shadow-2xl shadow-indigo-500/20' : 'bg-white shadow-xl border border-indigo-100'}`}>
-                    <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-2">
-                            <Trophy className="w-5 h-5 text-yellow-400" />
-                            <span className={`text-lg font-bold ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>{score} XP</span>
-                        </div>
-                        <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Challenge</span>
-                    </div>
+                            {/* Main Camera Layer */}
+                            <div className={`relative w-full h-full max-w-4xl aspect-video md:rounded-3xl overflow-hidden shadow-2xl border flex items-center justify-center ${isDarkMode ? 'border-white/5 bg-slate-900' : 'border-gray-200 bg-white'}`}>
+                                {!isCameraActive && (
+                                    <div className="flex flex-col items-center gap-4 text-slate-500">
+                                        <CameraOff className="w-16 h-16 opacity-50" />
+                                        <p className="tracking-widest uppercase text-sm">Camera Offline</p>
+                                    </div>
+                                )}
 
-                    <div className="mb-6">
-                        <p className={`text-sm mb-2 ${isDarkMode ? 'text-slate-300' : 'text-slate-500'}`}>Please sign:</p>
-                        <h2 className={`text-5xl font-black tracking-tight mb-2 ${isDarkMode ? 'text-white' : 'text-indigo-900'}`}>
-                            {targetWord || "Loading..."}
-                        </h2>
-                    </div>
+                                {isCameraActive && (
+                                    <>
+                                        <Webcam
+                                            ref={webcamRef}
+                                            className="absolute w-full h-full object-cover"
+                                            mirrored={true}
+                                        />
+                                        <canvas
+                                            ref={canvasRef}
+                                            className="absolute w-full h-full object-cover"
+                                        />
 
-                    {showGameSuccess && (
-                        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/60 rounded-2xl backdrop-blur-sm animate-in zoom-in duration-300">
-                            <Check className="w-16 h-16 text-emerald-400 mb-2 drop-shadow-lg" />
-                            <h3 className="text-3xl font-bold text-white drop-shadow-md">NICE!</h3>
-                            <p className="text-white/80">+10 XP</p>
-                        </div>
-                    )}
+                                        {/* Scanner Animation Overlay (Only in Dark Mode) */}
+                                        {isDarkMode && (
+                                            <div className="absolute inset-0 pointer-events-none opacity-20">
+                                                <div className="w-full h-full bg-[linear-gradient(rgba(16,185,129,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.1)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+                                                <div className="absolute inset-0 animate-scan"></div>
+                                            </div>
+                                        )}
+                                    </>
+                                )}
 
-                    <div className={`mt-4 p-3 rounded-xl border ${isDarkMode ? 'bg-black/30 border-white/10' : 'bg-slate-50 border-slate-200'}`}>
-                        <div className="flex items-center justify-between text-xs">
-                            <span className="text-slate-400">You are signing:</span>
-                            <span className={`font-bold ${prediction === targetWord ? 'text-emerald-500' : 'text-white'}`}>{prediction || "..."}</span>
-                        </div>
-                    </div>
-                </div>
-            )}
-        </div>
-    )
-}
+                                {/* Corner Brackets UI */}
+                                {isDarkMode && (
+                                    <>
+                                        <div className="absolute top-4 left-4 w-12 h-12 border-l-4 border-t-4 border-emerald-500/50 rounded-tl-xl"></div>
+                                        <div className="absolute top-4 right-4 w-12 h-12 border-r-4 border-t-4 border-emerald-500/50 rounded-tr-xl"></div>
+                                        <div className="absolute bottom-4 left-4 w-12 h-12 border-l-4 border-b-4 border-emerald-500/50 rounded-bl-xl"></div>
+                                        <div className="absolute bottom-4 right-4 w-12 h-12 border-r-4 border-b-4 border-emerald-500/50 rounded-br-xl"></div>
+                                    </>
+                                )}
+                            </div>
 
-{/* Floating Controls */ }
-<div className="absolute right-6 bottom-10 flex flex-col gap-4 z-50">
-    <button
-        onClick={() => setIsCameraActive(!isCameraActive)}
-        className={`p-4 rounded-full active:scale-95 transition-all text-white ${isDarkMode ? 'bg-white/10 backdrop-blur-md border border-white/10 hover:bg-emerald-500/20 border-emerald-500/30' : 'bg-white shadow-lg text-slate-700 hover:text-emerald-600'} ${!isCameraActive ? 'bg-red-500/20 text-red-500 border-red-500/50' : ''}`}
-        title={isCameraActive ? "Turn Camera Off" : "Turn Camera On"}
-    >
-        {isCameraActive ? <CameraIcon className="w-6 h-6" /> : <CameraOff className="w-6 h-6" />}
-    </button>
+                            {/* Result Card & History */}
+                            {
+                                isCameraActive && (
+                                    <div className="absolute bottom-8 z-40 w-full max-w-md px-4 flex flex-col gap-3">
 
-    <button
-        onClick={() => setShowSettings(!showSettings)}
-        className={`p-4 rounded-full active:scale-95 transition-all text-white ${isDarkMode ? 'bg-white/10 backdrop-blur-md border border-white/10 hover:bg-emerald-500/20 border-emerald-500/30' : 'bg-white shadow-lg text-slate-700 hover:text-emerald-600'}`}
-        title="Voice Settings"
-    >
-        <Settings className="w-6 h-6" />
-    </button>
+                                        {/* History Log (Chat Style) */}
+                                        <div className="flex flex-col items-center gap-2 mb-2 w-full">
+                                            {history.slice(-3).map((item, i) => ( // Show last 3
+                                                <div key={i} className={`text-sm font-medium py-1 px-3 rounded-full backdrop-blur-md transition-all animate-in slide-in-from-bottom ${isDarkMode ? 'bg-slate-800/60 text-slate-300 border border-slate-700/50' : 'bg-white/80 text-slate-600 shadow-sm'}`} style={{ opacity: (i + 1) * 0.3 + 0.1 }}>
+                                                    {item}
+                                                </div>
+                                            ))}
+                                        </div>
 
-    <button
-        onClick={() => setIsMuted(!isMuted)}
-        className={`p-4 rounded-full active:scale-95 transition-all text-white ${isDarkMode ? 'glass hover:bg-emerald-500/20 border-emerald-500/30' : 'bg-white shadow-lg text-slate-700 hover:text-emerald-600'}`}
-        title={isMuted ? "Unmute" : "Mute"}
-    >
-        {isMuted ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6" />}
-    </button>
-</div>
+                                        {/* Main Prediction Card (Communication Mode) */}
+                                        {mode === 'communicate' && (
+                                            <div className={`rounded-2xl p-6 transition-all duration-300 transform ${prediction ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-50'} ${isDarkMode ? 'bg-slate-900/80 backdrop-blur-xl border border-slate-700/50 shadow-2xl' : 'bg-white shadow-xl border border-gray-100'}`}>
+                                                <div className="flex items-center justify-between mb-2">
+                                                    <span className={`text-xs font-mono uppercase tracking-widest ${isDarkMode ? 'text-emerald-400' : 'text-emerald-600'}`}>Detected Sign</span>
+                                                    <div className="flex items-center gap-2">
+                                                        {/* Visualizer */}
+                                                        {isSpeaking && (
+                                                            <div className="flex items-end gap-1 h-5 mx-2">
+                                                                {[0, 1, 2, 1].map((d, i) => (
+                                                                    <div key={i} className="visualizer-bar" style={{ animationDelay: d * 0.1 + 's' }} />
+                                                                ))}
+                                                            </div>
+                                                        )}
+                                                        {confidence > 0.9 && <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>}
+                                                        <span className={`text-xs ${isDarkMode ? 'text-slate-400' : 'text-slate-500'}`}>{(confidence * 100).toFixed(0)}% Confidence</span>
+                                                    </div>
+                                                </div>
 
-        </div >
-    );
+                                                <h2 className={`text-4xl font-bold tracking-tight text-center ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
+                                                    {prediction || "Scanning..."}
+                                                </h2>
+                                            </div>
+                                        )}
+
+                                        {/* Learning Mode Interface */}
+                                        {mode === 'learning' && (
+                                            <div className={`rounded-2xl p-6 w-full max-w-md mx-auto text-center transition-all duration-300 ${isDarkMode ? 'bg-indigo-900/80 backdrop-blur-xl border border-indigo-500/50 shadow-2xl shadow-indigo-500/20' : 'bg-white shadow-xl border border-indigo-100'}`}>
+                                                <div className="flex items-center justify-between mb-4">
+                                                    <div className="flex items-center gap-2">
+                                                        <Trophy className="w-5 h-5 text-yellow-400" />
+                                                        <span className={`text-lg font-bold ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>{score} XP</span>
+                                                    </div>
+                                                    <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">Challenge</span>
+                                                </div>
+
+                                                <div className="mb-6">
+                                                    <p className={`text-sm mb-2 ${isDarkMode ? 'text-slate-300' : 'text-slate-500'}`}>Please sign:</p>
+                                                    <h2 className={`text-5xl font-black tracking-tight mb-2 ${isDarkMode ? 'text-white' : 'text-indigo-900'}`}>
+                                                        {targetWord || "Loading..."}
+                                                    </h2>
+                                                </div>
+
+                                                {showGameSuccess && (
+                                                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/60 rounded-2xl backdrop-blur-sm animate-in zoom-in duration-300">
+                                                        <Check className="w-16 h-16 text-emerald-400 mb-2 drop-shadow-lg" />
+                                                        <h3 className="text-3xl font-bold text-white drop-shadow-md">NICE!</h3>
+                                                        <p className="text-white/80">+10 XP</p>
+                                                    </div>
+                                                )}
+
+                                                <div className={`mt-4 p-3 rounded-xl border ${isDarkMode ? 'bg-black/30 border-white/10' : 'bg-slate-50 border-slate-200'}`}>
+                                                    <div className="flex items-center justify-between text-xs">
+                                                        <span className="text-slate-400">You are signing:</span>
+                                                        <span className={`font-bold ${prediction === targetWord ? 'text-emerald-500' : 'text-white'}`}>{prediction || "..."}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                )
+                            }
+
+                            {/* Floating Controls */}
+                            <div className="absolute right-6 bottom-10 flex flex-col gap-4 z-50">
+                                <button
+                                    onClick={() => setIsCameraActive(!isCameraActive)}
+                                    className={`p-4 rounded-full active:scale-95 transition-all text-white ${isDarkMode ? 'bg-white/10 backdrop-blur-md border border-white/10 hover:bg-emerald-500/20 border-emerald-500/30' : 'bg-white shadow-lg text-slate-700 hover:text-emerald-600'} ${!isCameraActive ? 'bg-red-500/20 text-red-500 border-red-500/50' : ''}`}
+                                    title={isCameraActive ? "Turn Camera Off" : "Turn Camera On"}
+                                >
+                                    {isCameraActive ? <CameraIcon className="w-6 h-6" /> : <CameraOff className="w-6 h-6" />}
+                                </button>
+
+                                <button
+                                    onClick={() => setShowSettings(!showSettings)}
+                                    className={`p-4 rounded-full active:scale-95 transition-all text-white ${isDarkMode ? 'bg-white/10 backdrop-blur-md border border-white/10 hover:bg-emerald-500/20 border-emerald-500/30' : 'bg-white shadow-lg text-slate-700 hover:text-emerald-600'}`}
+                                    title="Voice Settings"
+                                >
+                                    <Settings className="w-6 h-6" />
+                                </button>
+
+                                <button
+                                    onClick={() => setIsMuted(!isMuted)}
+                                    className={`p-4 rounded-full active:scale-95 transition-all text-white ${isDarkMode ? 'glass hover:bg-emerald-500/20 border-emerald-500/30' : 'bg-white shadow-lg text-slate-700 hover:text-emerald-600'}`}
+                                    title={isMuted ? "Unmute" : "Mute"}
+                                >
+                                    {isMuted ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6" />}
+                                </button>
+                            </div>
+
+                        </div >
+                        );
 };
 
-export default SignLanguageDetector;
+                        export default SignLanguageDetector;
